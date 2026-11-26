@@ -208,9 +208,9 @@ public final class CARBS implements Solver {
                     trial[agent] = ll.path;
                     int newConf = node.numConflicts - conflictsAgainst(node.paths, agent)
                                 + conflictsAgainst(trial, agent);
-                    if (newConf <= node.numConflicts) {
+                    if (newConf < node.numConflicts) {
                         node.paths = trial;
-                        node.cons.put(agent, cons);        // merge constraint into parent
+                        // constraints unchanged on bypass (preserves Lemma 4.3(b))
                         node.numConflicts = newConf;
                         // cost unchanged by the equal-cost condition
                         if (node.numConflicts == 0) {
